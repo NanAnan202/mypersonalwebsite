@@ -1,0 +1,257 @@
+<html>
+<head>
+    <title>Icons</title>
+    <style>
+
+        body {
+            background-color: black;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ff41;
+            overflow-x: hidden;
+            background: radial-gradient(circle at center, #001100 0%, black 100%);
+        }
+
+        .navbar {
+            background-color: rgb(0, 176, 21);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 176, 21, 0.3);
+            font-family: monospace;
+        }
+
+        .navbar a {
+            color: black;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover, .navbar a.active {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: rgb(255, 255, 255); 
+        }
+
+        .glitch-title {
+            font-size: 65px;
+            margin-bottom: 10px;
+            padding: 4px;
+            text-align: center;
+            letter-spacing:10px;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .terminal-entry {
+            margin-bottom: 90px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .terminal-entry:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .data-stream {
+            width: 70%;
+            padding: 5px;
+        }
+
+        .quote-decrypted {
+            font-size: 30px;
+            font-family: monospace;
+            font-style: italic;
+            letter-spacing: 5px;
+            line-height: 1.4;
+            color: #ffffff;
+            margin-bottom: 20px;
+            border-left: 3px solid #ffffff;
+            padding-left: 20px;
+            margin-left: 10px;
+        }
+
+        .audio-player {
+            margin-top: 1px;
+            margin-bottom: 27px;
+            margin-left: 30px;
+            filter: invert(200%) hue-rotate(90deg) brightness(1.8); 
+            height: 30px;
+            width: 100%;
+            max-width: 300px;
+            opacity: 5;
+            transition: opacity 0.1s;
+        }
+        
+        .audio-player:hover {
+            opacity: 15;
+        }
+
+        .author-id {
+            color: #00ff41;
+            font-size: 1.1rem;
+            letter-spacing: 7px;
+            display: block;
+            margin-left: 30px;
+        }
+
+        .author-id::before {
+            content: "SOURCE_ID: ";
+            opacity: 0.9;
+        }
+
+        .biometric-scan {
+            width: 280px;
+            height: 280px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            background: #000;
+        }
+
+        .biometric-scan img {
+            width: 105%;
+            height: 105%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            color: #00ff41;
+            text-decoration: none;
+            border: 1px solid #00ff41;
+            padding: 10px 20px;
+            transition: all 0.3s;
+            font-family: Verdana, sans-serif;
+        }
+
+        .back-btn:hover {
+            background: #068125;
+            color: rgb(255, 255, 255);
+        }
+
+        footer{
+            text-align: center;
+            padding: 20px;
+            background-color: #002204;
+            color: white;
+            margin-top: 40px;
+        }
+
+    </style>
+</head>
+<body>
+
+
+    <nav class="navbar">
+        <a href="mainframe.html">Mainframe</a>
+        <a href="profile.html">Profile</a>
+        <a href="education.html">Education</a>
+        <a href="experience.html">Experience & Skills</a>
+        <a href="icons.html" class="active"> Icons</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contacts.html">Contacts</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="glitch-title">THE_ICONS</h1>
+
+    <div class="container">
+
+        <div class="terminal-entry">
+            <div class="data-stream">
+                <p class="quote-decrypted">"Cause Stone Cold said so!"</p>
+                <audio controls class="audio-player">
+                    <source src="audio/stonecold.mpeg.wav" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <span class="author-id">STONE COLD "STEVE AUSTIN"</span>
+            </div>
+            <div class="biometric-scan">
+                <div class="corner top-left"></div>
+                <div class="corner bottom-right"></div>
+                <div class="scan-line"></div>
+                <img src="images/stonecold.jpeg" alt="stone cold">
+            </div>
+        </div>
+
+        <div class="terminal-entry">
+            <div class="data-stream">
+                <p class="quote-decrypted">"I'm coming for everybody, kill everybody!"</p>
+                <audio controls class="audio-player">
+                    <source src="audio/khamzat.mpeg.wav" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <span class="author-id">KHAMZAT CHIMAEV</span>
+            </div>
+            <div class="biometric-scan">
+                <div class="corner top-left"></div>
+                <div class="corner bottom-right"></div>
+                <div class="scan-line"></div>
+                <img src="images/khamzat.jpeg" alt="Subject 02">
+            </div>
+        </div>
+
+        <div class="terminal-entry">
+            <div class="data-stream">
+                <p class="quote-decrypted">"Bunga Matahari sangat cantik!"</p>
+                <audio controls class="audio-player">
+                    <source src="audio/mei mei.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <span class="author-id">MEI MEI</span>
+            </div>
+            <div class="biometric-scan">
+                <div class="corner top-left"></div>
+                <div class="corner bottom-right"></div>
+                <div class="scan-line"></div>
+                <img src="images/meimei.jpeg" alt="Subject 03">
+            </div>
+        </div>
+
+        <div class="terminal-entry">
+            <div class="data-stream">
+                <p class="quote-decrypted">"Satu hari di Hari Raya!"</p>
+                <audio controls class="audio-player">
+                    <source src="audio/M._Nasir_-_Satu_Hari_Di_Hari_Raya_(mp3.pm).mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <span class="author-id">M.NASIR</span>
+            </div>
+            <div class="biometric-scan">
+                <div class="corner top-left"></div>
+                <div class="corner bottom-right"></div>
+                <div class="scan-line"></div>
+                <img src="images/mnasir.webp" alt="Subject 02">
+            </div>
+        </div>
+
+        <a href="mainframe.html" class="back-btn">Return to Mainframe</a>
+    </div>
+
+    <footer>
+        <p>
+            &copy; 2026 Personal Website -Hannan Saif Bin Salehuddin-
+        </p>
+    </footer>
+
+</body>
+</html>

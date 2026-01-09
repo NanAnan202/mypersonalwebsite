@@ -1,0 +1,360 @@
+<html>
+<head>
+    <title>Education</title>
+    <style>
+        body {
+            background-color: black;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ff41;
+            overflow-x: hidden;
+            background: radial-gradient(circle at center, #001100 0%, black 100%);
+        }
+
+        .navbar {
+            background-color: rgb(0, 176, 21);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 176, 21, 0.3);
+            font-family: monospace;
+        }
+
+        .navbar a {
+            color: black;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover, .navbar a.active {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: rgb(255, 255, 255);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 20px;
+        }
+
+        .glitch-title {
+            font-size: 65px;
+            padding: 5px;
+            text-align: center;
+            letter-spacing: 10px;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            margin-bottom: 50px;
+            color: #00ff41;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, #00ff41, transparent);
+            transform: translateX(-50%);
+        }
+
+        .education-card {
+            position: relative;
+            margin-bottom: 60px;
+            width: 48%;
+        }
+
+        .education-card:nth-child(odd) {
+            margin-left: 0;
+            margin-right: auto;
+            padding-right: 40px;
+        }
+
+        .education-card:nth-child(even) {
+            margin-left: auto;
+            margin-right: 0;
+            padding-left: 40px;
+        }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #00ff41;
+            border: 4px solid black;
+            border-radius: 50%;
+            top: 20px;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.8);
+        }
+
+        .education-card:nth-child(odd)::before {
+            right: -10px;
+        }
+
+        .education-card:nth-child(even)::before {
+            left: -10px;
+        }
+
+        .card-content {
+            background: rgba(0, 40, 0, 0.4);
+            border: 2px solid #00ff41;
+            padding: 30px;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .education-level {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 11px;
+            opacity: 0.6;
+            color: #00ff41;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .school-name {
+            color: #ffffff;
+            font-size: 1.6em;
+            font-weight: bold;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(0, 255, 65, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .location {
+            color: #00ff41;
+            font-size: 1em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .duration {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .description {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .description ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 10px;
+        }
+
+        .description li {
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .description li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: #00ff41;
+            font-weight: bold;
+        }
+
+        .achievement-section {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(0, 255, 65, 0.3);
+        }
+
+        .achievement-title {
+            color: #00ff41;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid #00ff41;
+            color: #ffffff;
+            padding: 5px 12px;
+            margin: 5px 5px 5px 0;
+            font-size: 12px;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .achievement-badge:hover {
+            background: rgba(0, 255, 65, 0.2);
+            border-color: #ffffff;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 50px;
+            color: #00ff41;
+            text-decoration: none;
+            border: 1px solid #00ff41;
+            padding: 10px 20px;
+            transition: all 0.3s;
+            font-family: Verdana, sans-serif;
+        }
+
+        .back-btn:hover {
+            background: #068125;
+            color: rgb(255, 255, 255);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #002204;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="mainframe.html">Mainframe</a>
+        <a href="profile.html">Profile</a>
+        <a href="education.html" class="active">Education</a>
+        <a href="experience.html">Experience & Skills</a>
+        <a href="icons.html">Icons</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contacts.html">Contacts</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="glitch-title">EDUCATION</h1>
+
+        <div class="timeline">
+            
+            <!-- Primary Education -->
+            <div class="education-card">
+                <div class="card-content">
+                    <span class="education-level">PRIMARY_EDU</span>
+                    <div class="school-name">Sekolah Kebangsaan Bukit Tinggi Klang</div>
+                    <div class="location">
+                        📍 Bukit Tinggi, Klang, Selangor
+                    </div>
+                    <div class="duration">
+                        ⏱ 2012 - 2017
+                    </div>
+                    <div class="description">
+                        Foundation years of academic learning and personal development. Gained fundamental knowledge in core subjects and developed essential social skills.
+                        <ul>
+                            <li>Completed UPSR examination</li>
+                            <li>Participated in co-curricular activities</li>
+                        </ul>
+                    </div>
+                    <div class="achievement-section">
+                        <div class="achievement-title">Subjects</div>
+                        <span class="achievement-badge">Mathematics</span>
+                        <span class="achievement-badge">Science</span>
+                        <span class="achievement-badge">Bahasa Melayu</span>
+                        <span class="achievement-badge">English</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Education -->
+            <div class="education-card">
+                <div class="card-content">
+                    <span class="education-level">SECONDARY_EDU</span>
+                    <div class="school-name">Sekolah Menengah Kebangsaan Bukit Tinggi Klang</div>
+                    <div class="location">
+                        📍 Bukit Tinggi, Klang, Selangor
+                    </div>
+                    <div class="duration">
+                        ⏱ 2018 - 2022
+                    </div>
+                    <div class="description">
+                        Critical years of academic growth and character building. Explored various subjects and discovered personal interests while preparing for higher education.
+                        <ul>
+                            <li>Completed SPM examination</li>
+                            <li>Engaged in extracurricular activities and clubs</li>
+                        </ul>
+                    </div>
+                    <div class="achievement-section">
+                        <div class="achievement-title">Subjects</div>
+                        <span class="achievement-badge">Business</span>
+                        <span class="achievement-badge">Arts</span>
+                        <span class="achievement-badge">Sciences</span>
+                        <span class="achievement-badge">History</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Higher Education -->
+            <div class="education-card">
+                <div class="card-content">
+                    <span class="education-level">HIGHER_EDU</span>
+                    <div class="school-name">Universiti Teknologi MARA (UiTM)</div>
+                    <div class="location">
+                        📍 Rembau, Negeri Sembilan
+                    </div>
+                    <div class="duration">
+                        ⏱ 2023 - Present
+                    </div>
+                    <div class="description">
+                        Current phase of specialized higher education, focusing on developing professional skills and academic excellence in chosen field of study.
+                        <ul>
+                            <li>Pursuing diploma program</li>
+                            <li>Engaging in research and practical applications</li>
+                            <li>Developing industry-relevant skills</li>
+                            <li>Gaining internship experience (Kitacon Sdn Bhd - 2025)</li>
+                        </ul>
+                    </div>
+                    <div class="achievement-section">
+                        <div class="achievement-title">Information Science</div>
+                        <span class="achievement-badge">Introduction to Web Content</span>
+                        <span class="achievement-badge">Foundation Of Archives Administration</span>
+                        <span class="achievement-badge">Industrial Training</span>
+                        <span class="achievement-badge">Multimedia</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <a href="mainframe.html" class="back-btn">< Return to Mainframe</a>
+    </div>
+
+    <footer>
+        <p>
+            &copy; 2026 Personal Website -Hannan Saif Bin Salehuddin-
+        </p>
+    </footer>
+
+</body>
+</html>

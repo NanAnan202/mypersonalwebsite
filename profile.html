@@ -1,0 +1,231 @@
+
+<html>
+<head>
+    <title>About Me | System Access</title>
+    <style>
+
+        body {
+            background-color: black;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ff41; /* Matrix Green */
+            overflow-x: hidden;
+            background: radial-gradient(circle at center, #001100 0%, black 100%);
+        }
+
+        .navbar {
+            background-color: rgb(0, 176, 21);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 176, 21, 0.3);
+            font-family: monospace
+        }
+
+        .navbar a {
+            color: black;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: rgb(255, 255, 255); 
+        }
+
+
+        .container {
+            max-width: 960px;
+            margin: 80px auto;
+            padding: px;
+            border: #ffffff;
+        }
+
+        .terminal-window {
+            border-radius: 2px;
+            background: rgba(0, 85, 6, 0.9);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            background: #000000;
+            color: rgb(255, 255, 255);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: large;
+        }
+
+        .terminal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgb(255, 255, 255);
+        }
+
+        .terminal-body {
+            padding: 30px;
+            line-height: 1.8;
+        }
+
+        .command-line {
+            margin-bottom: 26px;
+            font-weight: bold;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgb(51, 255, 0);
+            padding-bottom: 10px;
+        }
+
+        .label {
+            color: #ffffff;
+            text-transform: uppercase;
+            font-size: 1em;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .value {
+            color: rgb(255, 255, 255);
+            font-weight: bold;
+            font-size: 17px;
+            font-family: monospace;
+        }
+
+        .glitch-title {
+            font-size: 65px;
+            padding: 5px;
+            text-align: center;
+            letter-spacing:10px;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            margin-bottom: 35px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            color: #00ff41;
+            text-decoration: none;
+            border: 1px solid #00ff41;
+            padding: 10px 20px;
+            transition: all 0.3s;
+            font-family: Verdana, sans-serif;
+        }
+
+        .back-btn:hover {
+            background: #068125;
+            color: rgb(255, 255, 255);
+        }
+
+        footer{
+            text-align: center;
+            padding: 20px;
+            background-color: #002204;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="mainframe.html">Mainframe</a>
+        <a href="profile.html" class="active">Profile</a>
+        <a href="education.html">Education</a>
+        <a href="experience.html">Experience & Skills</a>
+        <a href="icons.html"> Icons</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contacts.html">Contacts</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="glitch-title">PROFILE</h1>
+
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <span>__user_info.>></span>
+                <div class="terminal-buttons">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+            
+            <div class="terminal-body">
+                <div class="command-line">>> descrypting data...</div>
+                
+                <div class="info-row">
+                    <span class="label">Full Name:</span>
+                    <span class="value">HANNAN SAIF BIN SALEHUDDIN_</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Date of Birth:</span>
+                    <span class="value">22<sup>nd</sup> October 2005 >24.10a.m.></span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Place of Birth:</span>
+                    <span class="value">Shah Alam, Selangor</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Religion:</span>
+                    <span class="value">
+                        Islam</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Nationality:</span>
+                    <span class="value">
+                        Malay</span>
+                </div>
+
+    
+
+                <div class="info-row">
+                    <span class="label">Education:</span>
+                    <span class="value">
+                        Primary: Sekolah Kebangsaan Bukit Tinggi Klang_<br>
+                        Secondary: Sekolah Menengah Kebangsaan Bukit Tinggi Klang_ <br>
+                        Tertiary: Universiti Teknologi Mara_</span>
+                </div>
+
+                <p style="margin-top: 20px; color: #00ff26;">
+                    // End of file. System connection stable.
+                </p>
+            </div>
+        </div>
+
+        <a href="mainframe.html" class="back-btn">< Return to Mainframe</a>
+    </div>
+
+    <footer>
+        <p>
+            &copy; 2026 Personal Website -Hannan Saif Bin Salehuddin-
+        </p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,533 @@
+<html>
+<head>
+    <title>Gallery</title>
+    <style>
+
+        body {
+            background-color: black;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ff41;
+            overflow-x: hidden;
+            background: radial-gradient(circle at center, #001100 0%, black 100%);
+        }
+
+        .navbar {
+            background-color: rgb(0, 176, 21);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 176, 21, 0.3);
+            font-family: monospace;
+        }
+
+        .navbar a {
+            color: black;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover, .navbar a.active {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: rgb(255, 255, 255);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .glitch-title {
+            font-size: 65px;
+            padding: 5px;
+            text-align: center;
+            letter-spacing: 10px;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            margin-bottom: 20px;
+            color: #00ff41;
+        }
+
+        .section-header {
+            border-left: 5px solid #00ff41;
+            background: rgb(8, 93, 0);
+            padding: 15px 25px;
+            margin: 40px 0 30px 0;
+            font-size: 24px;
+            color: #ffffff;
+            font-style: unset;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-header i {
+            color: #ffffff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .media-container {
+            position: relative;
+            border: 3px solid #000000;
+            background: rgba(0, 40, 0, 0.3);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .media-container:hover {
+            border-color: #00ff00;
+            border-width: 1px solid;
+            transform: translateY(-3px);
+        }
+
+        .media-container img,
+        .media-container video {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: filter 0.3s;
+        }
+
+        .media-container:hover img,
+        .media-container:hover video {
+            filter: contrast(111%);
+        }
+
+        .media-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 30px 15px 10px 15px;
+            transform: translateY(100%);
+            transition: transform 0.1s;
+        }
+
+        .media-container:hover .media-overlay {
+            transform: translateY(0);
+        }
+
+        .media-id {
+            font-size: 16px;
+            font-weight: bold;
+            font-display: block;
+            color: #00ff04;
+            opacity: 0.9;
+        }
+
+        .media-caption {
+            color: #ffffff;
+            font-size: 14px;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        .media-type-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #ffffff;
+            padding: 5px 10px;
+            font-size: 12px;
+            border: 1px solid #00ff41;
+            z-index: 10;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 5000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            filter: contrast(111%);
+            max-width: 90%;
+            max-height: 90%;
+            border: 1px solid #00ff41;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #00ff41;
+            font-size: 40px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            color: #00ff41;
+            text-decoration: none;
+            border: 1px solid #00ff41;
+            padding: 10px 20px;
+            transition: all 0.3s;
+            font-family: Verdana, sans-serif;
+        }
+
+        .back-btn:hover {
+            background: #068125;
+            color: rgb(255, 255, 255);
+        }
+
+        footer{
+            text-align: center;
+            padding: 20px;
+            background-color: #002204;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="mainframe.html">Mainframe</a>
+        <a href="profile.html">Profile</a>
+        <a href="education.html">Education</a>
+        <a href="experience.html">Experience & Skills</a>
+        <a href="icons.html">Icons</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="contacts.html">Contacts</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="glitch-title">MEDIA_ARCHIVE</h1>
+
+        <div class="section-header">
+            <span>Image Files</span>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="media-container" onclick="openLightbox('images/gambarprofile.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/gambarprofile.jpeg" alt="Profile">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_001</div>
+                    <div class="media-caption">Hiking</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/mancing.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/mancing.jpeg" alt="Fishing">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_002</div>
+                    <div class="media-caption">Fishing</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/hiking.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/hiking.jpeg" alt="Hiking">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_003</div>
+                    <div class="media-caption">Hiking</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/nasikandar.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/nasikandar.jpeg" alt="Food">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_004</div>
+                    <div class="media-caption">Nasi Kandar</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/ufc.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/ufc.jpeg" alt="UFC">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_005</div>
+                    <div class="media-caption">UFC</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/arsenal2.webp')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/arsenal2.webp" alt="Football">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_006</div>
+                    <div class="media-caption">Arsenal FC</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/images3.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/images3.jpeg" alt="Image 7">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_007</div>
+                    <div class="media-caption">Friends</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/images4.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/images4.jpeg" alt="Image 8">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_008</div>
+                    <div class="media-caption">Friends</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/images5.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/images5.jpeg" alt="Image 9">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_009</div>
+                    <div class="media-caption">Personal</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/images6.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/images6.jpeg" alt="Image 10">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_010</div>
+                    <div class="media-caption">Dean</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/images7.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/images7.jpeg" alt="Image 11">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_011</div>
+                    <div class="media-caption">Parents</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/images8.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/images8.jpeg" alt="Image 12">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_012</div>
+                    <div class="media-caption">Little Boy</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/images9.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/images9.jpeg" alt="Image 13">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_013</div>
+                    <div class="media-caption">Primary School</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/images2.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/images2.jpeg" alt="Image 14">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_014</div>
+                    <div class="media-caption">Religious School</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/gallery1.jpeg')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-camera"></i> IMG</span>
+                <img src="images/gallery1.jpeg" alt="Image 15">
+                <div class="media-overlay">
+                    <div class="media-id">FILE_015</div>
+                    <div class="media-caption">Memory</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span>GIF Files</span>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="media-container" onclick="openLightbox('images/gif1.gif')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-film"></i> GIF</span>
+                <img src="images/gif1.gif" alt="GIF 1">
+                <div class="media-overlay">
+                    <div class="media-id">GIF_001</div>
+                    <div class="media-caption">Spiritual</div>
+                </div>
+            </div>
+
+            <div class="media-container" onclick="openLightbox('images/gif2.gif')">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-film"></i> GIF</span>
+                <img src="images/gif2.gif" alt="GIF 2">
+                <div class="media-overlay">
+                    <div class="media-id">GIF_002</div>
+                    <div class="media-caption">River</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <span>Video Files</span>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="media-container">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-video"></i> VID</span>
+                <video controls>
+                    <source src="videos/video1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="media-overlay">
+                    <div class="media-id">VID_001</div>
+                    <div class="media-caption">Video 1</div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-video"></i> VID</span>
+                <video controls>
+                    <source src="videos/video2.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="media-overlay">
+                    <div class="media-id">VID_002</div>
+                    <div class="media-caption">Video 2</div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-video"></i> VID</span>
+                <video controls>
+                    <source src="videos/video3.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="media-overlay">
+                    <div class="media-id">VID_003</div>
+                    <div class="media-caption"> Video 3</div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-video"></i> VID</span>
+                <video controls>
+                    <source src="videos/video4.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="media-overlay">
+                    <div class="media-id">VID_004</div>
+                    <div class="media-caption">VIdeo 4</div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-video"></i> VID</span>
+                <video controls>
+                    <source src="videos/video5.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="media-overlay">
+                    <div class="media-id">VID_005</div>
+                    <div class="media-caption">Video 5</div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="scan-line-gallery"></div>
+                <span class="media-type-badge"><i class="fas fa-video"></i> VID</span>
+                <video controls>
+                    <source src="videos/video6.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="media-overlay">
+                    <div class="media-id">VID_006.mp4</div>
+                    <div class="media-caption">Video 6</div>
+                </div>
+            </div>
+        </div>
+
+        <a href="mainframe.html" class="back-btn"><i class="fas fa-arrow-left"></i> Return to Mainframe</a>
+    </div>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightboxImg" src="" alt="Enlarged view">
+    </div>
+
+    <script>
+        function openLightbox(imgSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+
+<footer>
+    <p>
+        &copy; 2026 Personal Website -Hannan Saif Bin Salehuddin-
+    </p>
+</footer>
+
+</body>
+</html>
